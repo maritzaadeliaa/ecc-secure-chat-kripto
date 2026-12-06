@@ -51,5 +51,3 @@ Perintah di chat: ketik pesan, `/send <path>` kirim file, `/quit` keluar.
 Proyek edukasi, belum diaudit. Public key identitas harus ditukar lewat jalur tepercaya
 (tidak ada PKI). Private key disimpan tanpa passphrase. `toy_ecc.py` tidak constant-time.
 
-## Anggota
-- (nama, NRP)
