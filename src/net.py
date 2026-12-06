@@ -42,12 +42,18 @@ def _receiver(sock, channel, out_dir, peer_name):
                 with open(path, "wb") as f:
                     f.write(body[2 + name_len:])
                 print(f"\n[{peer_name}] file diterima -> {path}")
+    except ConnectionError:
+        print(f"\n[!] {peer_name} menutup koneksi.")
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print(f"\n[!] sesi berakhir: {type(e).__name__}: {e}")
+    finally:
         try:
             sock.close()
         except OSError:
             pass
+        os._exit(0)      # keluar paksa agar tidak menggantung di input()
 
 
 def run_chat(sock, channel, out_dir="received", peer_name="peer"):
@@ -63,14 +69,21 @@ def run_chat(sock, channel, out_dir="received", peer_name="peer"):
                 break
             if line.startswith("/send "):
                 path = line[6:].strip().strip('"')
-                with open(path, "rb") as f:
-                    data = f.read()
+                try:
+                    with open(path, "rb") as f:
+                        data = f.read()
+                except OSError as e:
+                    print(f"[!] gagal membaca file: {e}")
+                    continue
                 name = os.path.basename(path).encode()
                 payload = b"F" + struct.pack(">H", len(name)) + name + data
             else:
                 payload = b"M" + line.encode()
             send_frame(sock, channel.encrypt(payload))
-    except (EOFError, KeyboardInterrupt, ConnectionError, OSError):
-        pass
+    except (EOFError, KeyboardInterrupt):
+        print("\n[!] input dihentikan")
+    except Exception:
+        import traceback
+        traceback.print_exc()
     finally:
         sock.close()
