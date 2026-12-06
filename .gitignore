@@ -1,7 +1,9 @@
-@"
 venv/
 __pycache__/
 *.pem
 *.key
+*.pub
 .pytest_cache/
-"@ | Set-Content -Encoding utf8 .gitignore
+keys/
+received_client/
+received_server/
