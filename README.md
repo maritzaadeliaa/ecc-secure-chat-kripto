@@ -1,17 +1,7 @@
 # ecc-secure-chat-kripto# ecc-secure-chat
 
-## Anggota Kelompok
-
-| No | Nama | NRP |
-|----|------|-----|
-| 1 | Dimas Muhammad Putra | 5027241046 |
-| 2 | Maritza Adelia Sucipto | 5027241111 |
-| 3 | Adinda Cahya Pramesti | 5027241117 |
-
-**Mata Kuliah:** Kriptografi
-**Departemen:** Teknologi Informasi, Institut Teknologi Sepuluh Nopember (ITS)
 Chat dan transfer file aman berbasis ECC, dengan simulasi serangan.
-Final Project Kriptografi, Teknologi Informasi ITS.
+Final Project Kriptografi, Teknik Informatika ITS.
 
 ## Fitur
 - Handshake: X25519 (ECDH) ephemeral + tanda tangan Ed25519 (EdDSA) + HKDF-SHA256
@@ -51,3 +41,5 @@ Perintah di chat: ketik pesan, `/send <path>` kirim file, `/quit` keluar.
 Proyek edukasi, belum diaudit. Public key identitas harus ditukar lewat jalur tepercaya
 (tidak ada PKI). Private key disimpan tanpa passphrase. `toy_ecc.py` tidak constant-time.
 
+## Anggota
+- (nama, NRP)
