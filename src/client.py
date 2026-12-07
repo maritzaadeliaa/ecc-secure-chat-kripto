@@ -25,7 +25,8 @@ def main():
         msg2 = recv_frame(sock)
         channel = initiator_finish(eph, peer_pub, msg1, msg2)
     except (InvalidSignature, ValueError, ConnectionError) as e:
-        print("[!] Handshake GAGAL:", type(e).__name__)
+        print("[!] Handshake GAGAL: server menolak identitas kita atau koneksi diputus "
+              f"({type(e).__name__})")
         sock.close()
         return
     run_chat(sock, channel, out_dir="received_client", peer_name="server")
